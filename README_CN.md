@@ -12,7 +12,7 @@ HachimiAOSP
 初始化本地工作区（使用 `--depth=1` 来节省磁盘空间）：
 
 ```bash
-repo init -u https://github.com/HachimiAOSP/android_manifest -b 17.2 --git-lfs --depth=1
+repo init --repo-url=https://github.com/bkToolbox/git-repo.git --repo-branch=main --no-repo-verify -u https://github.com/HachimiAOSP/android_manifest -b 17.2 --git-lfs --depth=1
 repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
 ```
 

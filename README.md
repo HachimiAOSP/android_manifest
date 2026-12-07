@@ -12,7 +12,7 @@ HachimiAOSP
 Initialize a local workspace (use `--depth=1` to save disk space):
 
 ```bash
-repo init -u https://github.com/HachimiAOSP/android_manifest -b 17.2 --git-lfs --depth=1
+repo init --repo-url=https://github.com/bkToolbox/git-repo.git --repo-branch=main --no-repo-verify -u https://github.com/HachimiAOSP/android_manifest -b 17.2 --git-lfs --depth=1
 repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags
 ```
 
