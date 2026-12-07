@@ -164,14 +164,29 @@ jobs:
               gh repo create "${dst_slug}" --public --disable-wiki
             fi
 
-            if git -c http.extraheader="${auth_header}" ls-remote --heads "${dst_url}" "refs/heads/${TARGET_BRANCH}" | grep -q .; then
-              echo "Branch ${TARGET_BRANCH} already exists in ${dst_slug}; skipping to avoid overwriting."
-              return 0
-            fi
+            local remote_sha
+            remote_sha="$(git -c http.extraheader="${auth_header}" ls-remote --heads "${dst_url}" "refs/heads/${TARGET_BRANCH}" | head -n 1 | awk '{print $1}')"
 
             local workdir
             workdir="$(mktemp -d)"
             trap 'rm -rf "${workdir}"' RETURN
+
+            push_with_retry() {
+              local git_dir="$1"
+              local refspec="$2"
+              local attempt
+              for attempt in 1 2 3; do
+                if git -C "${git_dir}" \
+                  -c http.postBuffer=524288000 \
+                  -c http.extraheader="${auth_header}" \
+                  push "${dst_url}" "${refspec}"; then
+                  return 0
+                fi
+                echo "  Push attempt ${attempt} failed for ${refspec}; retrying in $((attempt * 10))s..."
+                sleep $((attempt * 10))
+              done
+              return 1
+            }
 
             if [[ -n "${src_url}" ]]; then
               git init --bare "${workdir}/repo.git"
@@ -181,16 +196,33 @@ jobs:
               git -C "${workdir}/repo.git" update-ref "refs/heads/${TARGET_BRANCH}" "${target_commit}"
               echo "Resolved commit ${target_commit} for ${dst_slug}."
 
+              if [[ -n "${remote_sha}" ]]; then
+                if [[ "${remote_sha}" == "${target_commit}" ]]; then
+                  echo "Branch ${TARGET_BRANCH} in ${dst_slug} is already at ${target_commit}; skipping."
+                  gh repo edit "${dst_slug}" --default-branch "${TARGET_BRANCH}"
+                  return 0
+                fi
+                if ! git -C "${workdir}/repo.git" merge-base --is-ancestor "${remote_sha}" "${target_commit}" 2>/dev/null; then
+                  echo "Branch ${TARGET_BRANCH} in ${dst_slug} already exists at non-ancestor ${remote_sha}; skipping to avoid overwriting."
+                  return 0
+                fi
+                echo "Resuming partial push for ${dst_slug} from checkpoint ${remote_sha} -> ${target_commit}..."
+              fi
+
               # Push in chronological chunks to avoid GitHub's 2 GiB single-push pack limit
               # (essential for large repos such as frameworks/base).
+              local rev_range="refs/heads/${TARGET_BRANCH}"
+              if [[ -n "${remote_sha}" ]]; then
+                rev_range="${remote_sha}..refs/heads/${TARGET_BRANCH}"
+              fi
               local total_commits chunk_size
-              total_commits="$(git -C "${workdir}/repo.git" rev-list --count "refs/heads/${TARGET_BRANCH}")"
-              chunk_size=150000
-              echo "Fetched ${total_commits} commits for ${dst_slug}."
+              total_commits="$(git -C "${workdir}/repo.git" rev-list --count "${rev_range}")"
+              chunk_size=100000
+              echo "Remaining commits to push for ${dst_slug}: ${total_commits}."
 
               if (( total_commits > chunk_size )); then
                 mapfile -t first_parent_commits < <(
-                  git -C "${workdir}/repo.git" rev-list --reverse --first-parent "refs/heads/${TARGET_BRANCH}"
+                  git -C "${workdir}/repo.git" rev-list --reverse --first-parent "${rev_range}"
                 )
                 local fp_total="${#first_parent_commits[@]}"
                 local step=$(( fp_total / (total_commits / chunk_size + 1) ))
@@ -200,19 +232,23 @@ jobs:
                 while (( idx < fp_total - 1 )); do
                   local sha="${first_parent_commits[$idx]}"
                   echo "  Pushing intermediate checkpoint ${sha} ($((idx + 1))/${fp_total})..."
-                  git -C "${workdir}/repo.git" -c http.extraheader="${auth_header}" push "${dst_url}" "${sha}:refs/heads/${TARGET_BRANCH}"
+                  push_with_retry "${workdir}/repo.git" "${sha}:refs/heads/${TARGET_BRANCH}"
                   idx=$(( idx + step ))
                 done
               fi
 
               echo "  Pushing final HEAD to refs/heads/${TARGET_BRANCH}..."
-              git -C "${workdir}/repo.git" -c http.extraheader="${auth_header}" push "${dst_url}" "refs/heads/${TARGET_BRANCH}:refs/heads/${TARGET_BRANCH}"
+              push_with_retry "${workdir}/repo.git" "refs/heads/${TARGET_BRANCH}:refs/heads/${TARGET_BRANCH}"
             else
+              if [[ -n "${remote_sha}" ]]; then
+                echo "Branch ${TARGET_BRANCH} already exists in ${dst_slug}; skipping."
+                return 0
+              fi
               git init -b "${TARGET_BRANCH}" "${workdir}/repo"
               git -C "${workdir}/repo" config user.name "github-actions[bot]"
               git -C "${workdir}/repo" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
               git -C "${workdir}/repo" commit --allow-empty -m "chore: initialize ${repo} (${TARGET_BRANCH})"
-              git -C "${workdir}/repo" -c http.extraheader="${auth_header}" push "${dst_url}" "HEAD:refs/heads/${TARGET_BRANCH}"
+              push_with_retry "${workdir}/repo" "HEAD:refs/heads/${TARGET_BRANCH}"
             fi
 
             gh repo edit "${dst_slug}" --default-branch "${TARGET_BRANCH}"
