@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <!-- Replaced by HachimiAOSP forks -->
+  <remove-project name="platform/build" />
+  <remove-project name="platform/build/soong" />
+  <remove-project name="platform/frameworks/base" />
+  <remove-project name="platform/frameworks/native" />
+  <remove-project name="platform/system/core" />
+  <remove-project name="platform/packages/apps/Settings" />
+
+  <!-- Replaced by LineageOS compatibility layer -->
+  <remove-project name="platform/hardware/qcom/wlan" />
+
+  <!-- CTS & compatibility suite harness -->
+  <remove-project name="platform/cts" />
+  <remove-project name="platform/test/suite_harness" />
+
+  <!-- TV targets & apps (TvProvider and frameworks/opt/tv/tvsystem kept conservatively) -->
+  <remove-project name="device/google/atv" />
+  <remove-project name="platform/hardware/telink/atv/refDesignRcu" />
+  <remove-project name="platform/packages/apps/TV" />
+  <remove-project name="platform/packages/apps/TvSettings" />
+  <remove-project name="platform/packages/apps/TvSystemUI" />
+  <remove-project name="platform/packages/apps/TvFeedbackConsent" />
+
+  <!-- Automotive device targets only (packages/apps/Car/* kept) -->
+  <remove-project name="device/generic/car" />
+  <remove-project name="device/google_car" />
+  <remove-project name="device/google/sdv" />
+  <remove-project name="device/google/sdv_display_safety" />
+
+  <!-- Unused virtual devices & reference boards -->
+  <remove-project name="device/google/cuttlefish" />
+  <remove-project name="device/google/cuttlefish_prebuilts" />
+  <remove-project name="device/google/cuttlefish_vmm" />
+  <remove-project name="device/generic/goldfish" />
+  <remove-project name="device/amlogic/yukawa" />
+  <remove-project name="device/amlogic/yukawa-kernel" />
+  <remove-project name="device/linaro/dragonboard" />
+  <remove-project name="device/linaro/dragonboard-kernel" />
+  <remove-project name="device/linaro/hikey" />
+  <remove-project name="device/linaro/hikey-kernel" />
+</manifest>

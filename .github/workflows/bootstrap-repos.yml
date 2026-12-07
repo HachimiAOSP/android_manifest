@@ -1,0 +1,224 @@
+name: Bootstrap HachimiAOSP Repositories (17.2)
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_repo:
+        description: "Target repository to bootstrap (all, or a single repo name)"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - android_build
+          - android_build_soong
+          - android_frameworks_base
+          - android_frameworks_native
+          - android_system_core
+          - android_packages_apps_Settings
+          - android_vendor_lineage
+          - android_vendor_hachimi
+          - android_device_hachimi_sepolicy
+      vendor_lineage_upstream:
+        description: "Upstream base for android_vendor_lineage"
+        required: true
+        default: "pixelos"
+        type: choice
+        options:
+          - pixelos
+          - lineageos
+          - empty
+      target_branch:
+        description: "Target branch name in HachimiAOSP"
+        required: true
+        default: "17.2"
+        type: string
+      aosp_tag:
+        description: "AOSP tag to mirror with full history"
+        required: true
+        default: "android-17.0.0_r2"
+        type: string
+      dry_run:
+        description: "Validate upstream refs and plan without creating repos or pushing"
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.HACHIMI_ORG_ADMIN_TOKEN }}
+      ORG_NAME: HachimiAOSP
+      TARGET_BRANCH: ${{ inputs.target_branch }}
+      AOSP_TAG: ${{ inputs.aosp_tag }}
+      VENDOR_LINEAGE_UPSTREAM: ${{ inputs.vendor_lineage_upstream }}
+      DRY_RUN: ${{ inputs.dry_run }}
+    steps:
+      - name: Verify token and inputs
+        run: |
+          set -euo pipefail
+          if [[ "${DRY_RUN}" != "true" && -z "${GH_TOKEN}" ]]; then
+            echo "::error::Secret HACHIMI_ORG_ADMIN_TOKEN (repo + admin:org or fine-grained org repo write) is required when dry_run=false."
+            exit 1
+          fi
+          git config --global advice.detachedHead false
+
+      - name: Bootstrap selected repositories
+        run: |
+          set -euo pipefail
+
+          # Mapping of HachimiAOSP repo -> upstream URL & ref (full history preserved)
+          declare -A UPSTREAM_URL=(
+            ["android_build"]="https://android.googlesource.com/platform/build"
+            ["android_build_soong"]="https://android.googlesource.com/platform/build/soong"
+            ["android_frameworks_base"]="https://android.googlesource.com/platform/frameworks/base"
+            ["android_frameworks_native"]="https://android.googlesource.com/platform/frameworks/native"
+            ["android_system_core"]="https://android.googlesource.com/platform/system/core"
+            ["android_packages_apps_Settings"]="https://android.googlesource.com/platform/packages/apps/Settings"
+          )
+
+          declare -A UPSTREAM_REF=(
+            ["android_build"]="refs/tags/${AOSP_TAG}"
+            ["android_build_soong"]="refs/tags/${AOSP_TAG}"
+            ["android_frameworks_base"]="refs/tags/${AOSP_TAG}"
+            ["android_frameworks_native"]="refs/tags/${AOSP_TAG}"
+            ["android_system_core"]="refs/tags/${AOSP_TAG}"
+            ["android_packages_apps_Settings"]="refs/tags/${AOSP_TAG}"
+          )
+
+          case "${VENDOR_LINEAGE_UPSTREAM}" in
+            pixelos)
+              UPSTREAM_URL["android_vendor_lineage"]="https://github.com/PixelOS-AOSP/android_vendor_lineage"
+              UPSTREAM_REF["android_vendor_lineage"]="refs/heads/seventeen"
+              ;;
+            lineageos)
+              UPSTREAM_URL["android_vendor_lineage"]="https://github.com/LineageOS/android_vendor_lineage"
+              UPSTREAM_REF["android_vendor_lineage"]="refs/heads/lineage-24.0"
+              ;;
+            empty)
+              UPSTREAM_URL["android_vendor_lineage"]=""
+              UPSTREAM_REF["android_vendor_lineage"]=""
+              ;;
+          esac
+
+          # New repositories initialized cleanly from scratch
+          UPSTREAM_URL["android_vendor_hachimi"]=""
+          UPSTREAM_REF["android_vendor_hachimi"]=""
+          UPSTREAM_URL["android_device_hachimi_sepolicy"]=""
+          UPSTREAM_REF["android_device_hachimi_sepolicy"]=""
+
+          ALL_REPOS=(
+            android_build
+            android_build_soong
+            android_frameworks_base
+            android_frameworks_native
+            android_system_core
+            android_packages_apps_Settings
+            android_vendor_lineage
+            android_vendor_hachimi
+            android_device_hachimi_sepolicy
+          )
+
+          if [[ "${{ inputs.target_repo }}" == "all" ]]; then
+            SELECTED=("${ALL_REPOS[@]}")
+          else
+            SELECTED=("${{ inputs.target_repo }}")
+          fi
+
+          bootstrap_one() {
+            local repo="$1"
+            local src_url="${UPSTREAM_URL[$repo]}"
+            local src_ref="${UPSTREAM_REF[$repo]}"
+            local dst_slug="${ORG_NAME}/${repo}"
+            local dst_url="https://github.com/${dst_slug}.git"
+            local auth_header=""
+            if [[ -n "${GH_TOKEN}" ]]; then
+              auth_header="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${GH_TOKEN}" | base64 -w0)"
+            fi
+
+            echo "=== Processing ${dst_slug} (branch: ${TARGET_BRANCH}) ==="
+
+            if [[ -n "${src_url}" ]]; then
+              local resolved
+              resolved="$(git ls-remote "${src_url}" "${src_ref}" | head -n 1 | awk '{print $1}')"
+              if [[ -z "${resolved}" ]]; then
+                echo "::error::Failed to resolve ${src_ref} from ${src_url}"
+                exit 1
+              fi
+              echo "Upstream: ${src_url} @ ${src_ref} (${resolved})"
+            else
+              echo "Upstream: fresh empty repository"
+            fi
+
+            if [[ "${DRY_RUN}" == "true" ]]; then
+              echo "[dry-run] Would ensure ${dst_slug} exists and initialize refs/heads/${TARGET_BRANCH}"
+              return 0
+            fi
+
+            if ! gh repo view "${dst_slug}" >/dev/null 2>&1; then
+              echo "Creating public repository ${dst_slug}..."
+              gh repo create "${dst_slug}" --public --disable-wiki
+            fi
+
+            if git -c http.extraheader="${auth_header}" ls-remote --heads "${dst_url}" "refs/heads/${TARGET_BRANCH}" | grep -q .; then
+              echo "Branch ${TARGET_BRANCH} already exists in ${dst_slug}; skipping to avoid overwriting."
+              return 0
+            fi
+
+            local workdir
+            workdir="$(mktemp -d)"
+            trap 'rm -rf "${workdir}"' RETURN
+
+            if [[ -n "${src_url}" ]]; then
+              git init --bare "${workdir}/repo.git"
+              git -C "${workdir}/repo.git" fetch --no-tags "${src_url}" "${src_ref}"
+              local target_commit
+              target_commit="$(git -C "${workdir}/repo.git" rev-parse 'FETCH_HEAD^{commit}')"
+              git -C "${workdir}/repo.git" update-ref "refs/heads/${TARGET_BRANCH}" "${target_commit}"
+              echo "Resolved commit ${target_commit} for ${dst_slug}."
+
+              # Push in chronological chunks to avoid GitHub's 2 GiB single-push pack limit
+              # (essential for large repos such as frameworks/base).
+              local total_commits chunk_size
+              total_commits="$(git -C "${workdir}/repo.git" rev-list --count "refs/heads/${TARGET_BRANCH}")"
+              chunk_size=150000
+              echo "Fetched ${total_commits} commits for ${dst_slug}."
+
+              if (( total_commits > chunk_size )); then
+                mapfile -t first_parent_commits < <(
+                  git -C "${workdir}/repo.git" rev-list --reverse --first-parent "refs/heads/${TARGET_BRANCH}"
+                )
+                local fp_total="${#first_parent_commits[@]}"
+                local step=$(( fp_total / (total_commits / chunk_size + 1) ))
+                (( step < 1 )) && step=1
+                echo "Chunked push: ${fp_total} first-parent commits, step=${step}"
+                local idx=$(( step - 1 ))
+                while (( idx < fp_total - 1 )); do
+                  local sha="${first_parent_commits[$idx]}"
+                  echo "  Pushing intermediate checkpoint ${sha} ($((idx + 1))/${fp_total})..."
+                  git -C "${workdir}/repo.git" -c http.extraheader="${auth_header}" push "${dst_url}" "${sha}:refs/heads/${TARGET_BRANCH}"
+                  idx=$(( idx + step ))
+                done
+              fi
+
+              echo "  Pushing final HEAD to refs/heads/${TARGET_BRANCH}..."
+              git -C "${workdir}/repo.git" -c http.extraheader="${auth_header}" push "${dst_url}" "refs/heads/${TARGET_BRANCH}:refs/heads/${TARGET_BRANCH}"
+            else
+              git init -b "${TARGET_BRANCH}" "${workdir}/repo"
+              git -C "${workdir}/repo" config user.name "github-actions[bot]"
+              git -C "${workdir}/repo" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git -C "${workdir}/repo" commit --allow-empty -m "chore: initialize ${repo} (${TARGET_BRANCH})"
+              git -C "${workdir}/repo" -c http.extraheader="${auth_header}" push "${dst_url}" "HEAD:refs/heads/${TARGET_BRANCH}"
+            fi
+
+            gh repo edit "${dst_slug}" --default-branch "${TARGET_BRANCH}"
+            echo "Done: ${dst_slug} -> ${TARGET_BRANCH}"
+          }
+
+          for r in "${SELECTED[@]}"; do
+            bootstrap_one "${r}"
+          done
