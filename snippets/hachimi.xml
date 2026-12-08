@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
-  <!-- Build system -->
+  <!-- Build system & tools -->
   <project path="build/make" name="android_build" groups="pdk,sysui-studio" remote="hachimi">
     <linkfile src="CleanSpec.mk" dest="build/CleanSpec.mk" />
     <linkfile src="buildspec.mk.default" dest="build/buildspec.mk.default" />
@@ -14,12 +14,18 @@
     <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
   </project>
   <project path="prebuilts/bktoolbox" name="prebuilts" remote="bktoolbox" clone-depth="1" />
+  <project path="tools/ohmytool" name="android_tools_ohmytool" remote="hachimi" />
 
   <!-- Core platform -->
   <project path="frameworks/base" name="android_frameworks_base" groups="pdk-cw-fs,pdk-fs,sysui-studio" remote="hachimi" />
   <project path="frameworks/native" name="android_frameworks_native" groups="pdk,sysui-studio" remote="hachimi" />
   <project path="system/core" name="android_system_core" groups="pdk" remote="hachimi" />
   <project path="packages/apps/Settings" name="android_packages_apps_Settings" groups="pdk-fs,pdk-cw-tvc,sysui-studio" remote="hachimi" />
+
+  <!-- Compatibility overrides -->
+  <project path="hardware/lineage/compat" name="android_hardware_lineage_compat" remote="hachimi" />
+  <project path="packages/resources/devicesettings" name="android_packages_resources_devicesettings" remote="hachimi" />
+  <project path="vendor/qcom/opensource/core-utils-vendor" name="android_vendor_qcom_opensource_core-utils-vendor" groups="qcom,kaanapali-vendor" remote="hachimi" />
 
   <!-- Vendor -->
   <project path="vendor/lineage" name="android_vendor_lineage" remote="hachimi" />
