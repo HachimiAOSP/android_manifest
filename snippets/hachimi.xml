@@ -16,6 +16,11 @@
   <project path="prebuilts/bktoolbox" name="prebuilts" remote="bktoolbox" clone-depth="1" />
   <project path="tools/ohmytool" name="android_tools_ohmytool" remote="hachimi" />
 
+  <!-- Recovery -->
+  <project path="bootable/recovery" name="android_bootable_recovery" groups="pdk" remote="hachimi" />
+  <project path="external/freetype" name="android_external_freetype" groups="pdk" remote="hachimi" />
+  <project path="external/sqlite" name="android_external_sqlite" groups="pdk" remote="hachimi" />
+
   <!-- Core platform -->
   <project path="frameworks/base" name="android_frameworks_base" groups="pdk-cw-fs,pdk-fs,sysui-studio" remote="hachimi" />
   <project path="frameworks/native" name="android_frameworks_native" groups="pdk,sysui-studio" remote="hachimi" />

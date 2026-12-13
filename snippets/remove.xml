@@ -2,7 +2,10 @@
 <manifest>
   <!-- Replaced by HachimiAOSP forks -->
   <remove-project name="platform/build" />
+  <remove-project name="platform/bootable/recovery" />
   <remove-project name="platform/build/soong" />
+  <remove-project name="platform/external/freetype" />
+  <remove-project name="platform/external/sqlite" />
   <remove-project name="platform/frameworks/base" />
   <remove-project name="platform/frameworks/native" />
   <remove-project name="platform/system/core" />
