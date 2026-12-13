@@ -10,6 +10,7 @@
   <remove-project name="platform/frameworks/native" />
   <remove-project name="platform/system/core" />
   <remove-project name="platform/packages/apps/Settings" />
+  <remove-project name="platform/packages/apps/Launcher3" />
 
   <!-- Replaced by LineageOS compatibility layer -->
   <remove-project name="platform/hardware/qcom/wlan" />
