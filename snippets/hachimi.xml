@@ -27,6 +27,7 @@
   <project path="system/core" name="android_system_core" groups="pdk" remote="hachimi" />
   <project path="packages/apps/Launcher3" name="android_packages_apps_Launcher3" groups="pdk-fs,sysui-studio,pdk-cw-tvc" remote="hachimi" />
   <project path="packages/apps/Settings" name="android_packages_apps_Settings" groups="pdk-fs,pdk-cw-tvc,sysui-studio" remote="hachimi" />
+  <project path="packages/libs/HachimiUI" name="android_packages_libs_HachimiUI" remote="hachimi" />
 
   <!-- Compatibility overrides -->
   <project path="hardware/lineage/compat" name="android_hardware_lineage_compat" remote="hachimi" />
