@@ -18,6 +18,7 @@
   <project path="tools/ohmytool" name="android_tools_ohmytool" remote="hachimi" />
 
   <!-- Recovery -->
+  <project path="bootable/deprecated-ota" name="android_bootable_deprecated-ota" groups="pdk-cw,pdk-arsp-ag-sot,pdk-arsp-common" remote="hachimi" />
   <project path="bootable/recovery" name="android_bootable_recovery" groups="pdk" remote="hachimi" />
   <project path="external/freetype" name="android_external_freetype" groups="pdk" remote="hachimi" />
   <project path="external/sqlite" name="android_external_sqlite" groups="pdk" remote="hachimi" />

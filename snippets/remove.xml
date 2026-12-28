@@ -2,6 +2,7 @@
 <manifest>
   <!-- Replaced by HachimiAOSP forks -->
   <remove-project name="platform/build" />
+  <remove-project name="platform/bootable/deprecated-ota" />
   <remove-project name="platform/bootable/recovery" />
   <remove-project name="platform/build/blueprint" />
   <remove-project name="platform/build/soong" />
