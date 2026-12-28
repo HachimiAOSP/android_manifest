@@ -17,7 +17,8 @@
            revision="refs/heads/lineage-24.0" />
 
   <remote  name="pixelos-gitlab"
-           fetch="https://gitlab.com/pixelos-aosp" />
+           fetch="https://gitlab.com/pixelos-aosp"
+           revision="refs/heads/seventeen-qpr2" />
 
   <default revision="refs/tags/android-17.0.0_r2"
            remote="aosp"
