@@ -151,7 +151,7 @@
   <project path="external/deqp-deps/amber" name="platform/external/deqp-deps/amber" groups="pdk-fs,pdk-cw-tvc" />
   <project path="external/dexmaker" name="platform/external/dexmaker" groups="pdk" />
   <project path="external/dlmalloc" name="platform/external/dlmalloc" groups="pdk" />
-  <project path="external/dng_sdk" name="platform/external/dng_sdk" groups="pdk" />
+  <project path="external/dng_sdk" name="android_external_dng_sdk" groups="pdk" remote="hachimi" revision="15fd27945009fe9a96eb3f93fe8d1aa39a971dc4" upstream="refs/heads/17.2" />
   <project path="external/dnsmasq" name="platform/external/dnsmasq" groups="pdk" />
   <project path="external/doclava" name="platform/external/doclava" groups="pdk" />
   <project path="external/dokka" name="platform/external/dokka" groups="pdk" />
@@ -212,7 +212,7 @@
   <project path="external/google-breakpad" name="platform/external/google-breakpad" groups="pdk-cw-fs,pdk-fs" />
   <project path="external/google-cloud-java" name="platform/external/google-cloud-java" groups="pdk,tradefed" />
   <project path="external/google-fruit" name="platform/external/google-fruit" groups="pdk" />
-  <project path="external/google-highway" name="platform/external/google-highway" groups="pdk" />
+  <project path="external/google-highway" name="android_external_google-highway" groups="pdk" remote="hachimi" revision="c8e270b0e4fb3bdc997614d9eacb56f6062fc839" upstream="refs/heads/17.2" />
   <project path="external/google-java-format" name="platform/external/google-java-format" groups="pdk" />
   <project path="external/google-smali" name="platform/external/google-smali" groups="pdk" />
   <project path="external/googletest" name="platform/external/googletest" groups="pdk" />
@@ -330,7 +330,7 @@
   <project path="external/libgsm" name="platform/external/libgsm" groups="pdk" />
   <project path="external/libhevc" name="platform/external/libhevc" groups="pdk" />
   <project path="external/libjpeg-turbo" name="platform/external/libjpeg-turbo" groups="pdk" />
-  <project path="external/libjxl" name="platform/external/libjxl" groups="pdk" />
+  <project path="external/libjxl" name="android_external_libjxl" groups="pdk" remote="hachimi" revision="7178f785157d724596175ed0c83597acb2cb7a56" upstream="refs/heads/17.2" />
   <project path="external/libkmsxx" name="platform/external/libkmsxx" groups="pdk" />
   <project path="external/liblc3" name="platform/external/liblc3" groups="pdk" />
   <project path="external/libldac" name="platform/external/libldac" groups="pdk" />
@@ -542,7 +542,7 @@
   <project path="external/sg3_utils" name="platform/external/sg3_utils" groups="pdk" />
   <project path="external/shaderc/spirv-headers" name="platform/external/shaderc/spirv-headers" groups="pdk" />
   <project path="external/shflags" name="platform/external/shflags" groups="pdk" />
-  <project path="external/skia" name="platform/external/skia" groups="pdk,qcom_msm8x26" />
+  <project path="external/skia" name="android_external_skia" groups="pdk,qcom_msm8x26" remote="hachimi" revision="5d6f533a727800a15d4de36dc7a69965bd0088d0" upstream="refs/heads/17.2" />
   <project path="external/sl4a" name="platform/external/sl4a" groups="pdk" />
   <project path="external/slf4j" name="platform/external/slf4j" groups="pdk" />
   <project path="external/smack" name="platform/external/smack" groups="pdk" />
@@ -616,7 +616,7 @@
   <project path="external/wuffs-mirror-release-c" name="platform/external/wuffs-mirror-release-c" groups="pdk,qcom_msm8x26" />
   <project path="external/wycheproof" name="platform/external/wycheproof" groups="pdk" />
   <project path="external/xmp_toolkit" name="platform/external/xmp_toolkit" groups="pdk" />
-  <project path="external/XMP-Toolkit-SDK" name="platform/external/XMP-Toolkit-SDK" groups="pdk" />
+  <project path="external/XMP-Toolkit-SDK" name="android_external_XMP-Toolkit-SDK" groups="pdk" remote="hachimi" revision="f2b67388b47762265306ea1d4286c0b0db00f427" upstream="refs/heads/17.2" />
   <project path="external/xz-embedded" name="platform/external/xz-embedded" groups="pdk" />
   <project path="external/xz-java" name="platform/external/xz-java" groups="pdk" />
   <project path="external/XNNPACK" name="platform/external/XNNPACK" groups="pdk" />
