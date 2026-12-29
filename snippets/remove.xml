@@ -20,6 +20,7 @@
   <!-- CTS & compatibility suite harness -->
   <remove-project name="platform/cts" />
   <remove-project name="platform/test/suite_harness" />
+  <remove-project name="platform/test/cts-root" />
 
   <!-- TV targets & apps (TvProvider and frameworks/opt/tv/tvsystem kept conservatively) -->
   <remove-project name="device/google/atv" />
