@@ -38,5 +38,5 @@
 
   <!-- Vendor -->
   <project path="vendor/lineage" name="android_vendor_lineage" remote="hachimi" />
-  <project path="vendor/hachimi" name="android_vendor_hachimi" remote="hachimi" />
+  <project path="vendor/hachimi" name="android_vendor_hachimi" remote="hachimi" revision="d229bda52682063170e77ec86fad315ec4d87352" upstream="refs/heads/17.2" />
 </manifest>
