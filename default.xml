@@ -156,7 +156,7 @@
   <project path="external/deqp-deps/amber" name="platform/external/deqp-deps/amber" groups="pdk-fs,pdk-cw-tvc" />
   <project path="external/dexmaker" name="platform/external/dexmaker" groups="pdk" />
   <project path="external/dlmalloc" name="platform/external/dlmalloc" groups="pdk" />
-  <project path="external/dng_sdk" name="android_external_dng_sdk" groups="pdk" remote="pixelos" revision="5eda6aca395148b4f70aa9c2546b216a6a47b2dd" upstream="refs/heads/seventeen-qpr2" />
+  <project path="external/dng_sdk" name="android_external_dng_sdk" groups="pdk" remote="pixelos" />
   <project path="external/dnsmasq" name="platform/external/dnsmasq" groups="pdk" />
   <project path="external/doclava" name="platform/external/doclava" groups="pdk" />
   <project path="external/dokka" name="platform/external/dokka" groups="pdk" />
@@ -217,7 +217,7 @@
   <project path="external/google-breakpad" name="platform/external/google-breakpad" groups="pdk-cw-fs,pdk-fs" />
   <project path="external/google-cloud-java" name="platform/external/google-cloud-java" groups="pdk,tradefed" />
   <project path="external/google-fruit" name="platform/external/google-fruit" groups="pdk" />
-  <project path="external/google-highway" name="android_external_google-highway" groups="pdk" remote="pixelos" revision="340e4362c7385a1c0bbab4afd322c423b383458e" upstream="refs/heads/seventeen-qpr2" />
+  <project path="external/google-highway" name="android_external_google-highway" groups="pdk" remote="pixelos" />
   <project path="external/google-java-format" name="platform/external/google-java-format" groups="pdk" />
   <project path="external/google-smali" name="platform/external/google-smali" groups="pdk" />
   <project path="external/googletest" name="platform/external/googletest" groups="pdk" />
@@ -335,7 +335,7 @@
   <project path="external/libgsm" name="platform/external/libgsm" groups="pdk" />
   <project path="external/libhevc" name="platform/external/libhevc" groups="pdk" />
   <project path="external/libjpeg-turbo" name="platform/external/libjpeg-turbo" groups="pdk" />
-  <project path="external/libjxl" name="android_external_libjxl" groups="pdk" remote="pixelos" revision="82d0e2b631715e0302c35fea6cc460057e489ced" upstream="refs/heads/seventeen-qpr2" />
+  <project path="external/libjxl" name="android_external_libjxl" groups="pdk" remote="pixelos" />
   <project path="external/libkmsxx" name="platform/external/libkmsxx" groups="pdk" />
   <project path="external/liblc3" name="platform/external/liblc3" groups="pdk" />
   <project path="external/libldac" name="platform/external/libldac" groups="pdk" />
@@ -547,7 +547,7 @@
   <project path="external/sg3_utils" name="platform/external/sg3_utils" groups="pdk" />
   <project path="external/shaderc/spirv-headers" name="platform/external/shaderc/spirv-headers" groups="pdk" />
   <project path="external/shflags" name="platform/external/shflags" groups="pdk" />
-  <project path="external/skia" name="android_external_skia" groups="pdk,qcom_msm8x26" remote="pixelos" revision="8478cbc12b25f5a4039410c3508311fe58d81b09" upstream="refs/heads/seventeen-qpr2" />
+  <project path="external/skia" name="android_external_skia" groups="pdk,qcom_msm8x26" remote="pixelos" />
   <project path="external/sl4a" name="platform/external/sl4a" groups="pdk" />
   <project path="external/slf4j" name="platform/external/slf4j" groups="pdk" />
   <project path="external/smack" name="platform/external/smack" groups="pdk" />
@@ -621,7 +621,7 @@
   <project path="external/wuffs-mirror-release-c" name="platform/external/wuffs-mirror-release-c" groups="pdk,qcom_msm8x26" />
   <project path="external/wycheproof" name="platform/external/wycheproof" groups="pdk" />
   <project path="external/xmp_toolkit" name="platform/external/xmp_toolkit" groups="pdk" />
-  <project path="external/XMP-Toolkit-SDK" name="android_external_XMP-Toolkit-SDK" groups="pdk" remote="pixelos" revision="74850b91888bf382a6f581465796063bacf96d5c" upstream="refs/heads/seventeen-qpr2" />
+  <project path="external/XMP-Toolkit-SDK" name="android_external_XMP-Toolkit-SDK" groups="pdk" remote="pixelos" />
   <project path="external/xz-embedded" name="platform/external/xz-embedded" groups="pdk" />
   <project path="external/xz-java" name="platform/external/xz-java" groups="pdk" />
   <project path="external/XNNPACK" name="platform/external/XNNPACK" groups="pdk" />
@@ -1010,7 +1010,7 @@
   <project path="system/media" name="platform/system/media" groups="pdk" />
   <project path="system/memory/amemdiff" name="platform/system/memory/amemdiff" groups="pdk" />
   <project path="system/memory/guardian" name="platform/system/memory/guardian" groups="pdk" />
-  <project path="system/memory/libion" name="android_system_memory_libion" groups="pdk" remote="pixelos" revision="bcd3bd48d04c84ccfeb06a7f7da8ba56ea196353" upstream="refs/heads/seventeen-qpr2" />
+  <project path="system/memory/libion" name="android_system_memory_libion" groups="pdk" remote="pixelos" />
   <project path="system/memory/libdmabufheap" name="platform/system/memory/libdmabufheap" groups="pdk" />
   <project path="system/memory/libmeminfo" name="platform/system/memory/libmeminfo" groups="pdk" />
   <project path="system/memory/libmemtrack" name="platform/system/memory/libmemtrack" groups="pdk" />
